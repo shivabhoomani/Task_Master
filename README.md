@@ -1,130 +1,170 @@
-# TaskMaster — Phase 1
+# TaskMaster – Task Management Web Application
 
-A full-stack task management app built with the MERN stack.
+TaskMaster is a full-stack task management web application designed to help users efficiently organize, track, and manage tasks through an interactive Kanban-style workflow system. The application supports secure authentication, role-based access control, and real-time collaboration features.
+
+---
+
+## Features
+
+- User Authentication using JWT
+- Role-Based Access Control (RBAC)
+- Create, Update, Delete Tasks
+- Kanban Board for Task Tracking
+- Responsive UI for Desktop and Mobile
+- Real-Time Workflow Management
+- Secure Backend APIs
+- Scalable MERN Stack Architecture
+
+---
 
 ## Tech Stack
 
-| Layer     | Technology                          |
-|-----------|-------------------------------------|
-| Frontend  | React 18 + Vite, React Router, Axios |
-| Backend   | Node.js, Express                    |
-| Database  | MongoDB Atlas via Mongoose          |
-| Auth      | JWT + bcrypt                        |
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Bootstrap
+
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- MongoDB
+
+### Authentication & Security
+- JWT (JSON Web Tokens)
+
+---
 
 ## Project Structure
 
-```
-task-master/
-├── server/               # Node.js + Express backend
-│   ├── config/
-│   │   └── db.js         # MongoDB connection
-│   ├── controllers/
-│   │   └── authController.js
-│   ├── middleware/
-│   │   └── authMiddleware.js
-│   ├── models/
-│   │   └── User.js
-│   ├── routes/
-│   │   └── authRoutes.js
-│   ├── app.js
-│   ├── server.js
-│   └── .env.example
+```bash
+TaskMaster/
 │
-└── client/               # React + Vite frontend
-    └── src/
-        ├── api/
-        │   └── axios.js
-        ├── components/
-        │   └── ProtectedRoute.jsx
-        ├── context/
-        │   └── AuthContext.jsx
-        ├── pages/
-        │   ├── Login.jsx
-        │   ├── Register.jsx
-        │   └── Dashboard.jsx
-        ├── App.jsx
-        └── main.jsx
+├── client/          # Frontend React Application
+├── server/          # Backend Express Server
+├── routes/          # API Routes
+├── models/          # MongoDB Models
+├── controllers/     # Business Logic
+├── middleware/      # Authentication Middleware
+├── config/          # Database Configuration
+└── README.md
 ```
 
-## Setup Instructions
+---
 
-### 1. MongoDB Atlas
+## Installation
 
-1. Go to [https://cloud.mongodb.com](https://cloud.mongodb.com) and create a free cluster
-2. Create a database user with read/write access
-3. Whitelist your IP (or use `0.0.0.0/0` for development)
-4. Copy your **Connection String**
+### Clone the Repository
 
-### 2. Backend
+```bash
+git clone https://github.com/your-username/TaskMaster.git
+cd TaskMaster
+```
+
+---
+
+## Backend Setup
+
+### Navigate to Server Folder
 
 ```bash
 cd server
-cp .env.example .env
 ```
 
-Edit `.env`:
-```
-PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/taskmaster?retryWrites=true&w=majority
-JWT_SECRET=your_super_secret_key_here
-```
+### Install Dependencies
 
-Install dependencies and start:
 ```bash
 npm install
-npm run dev
 ```
 
-The API will be available at `http://localhost:5000`
+### Create Environment File
 
-### 3. Frontend
+Create a `.env` file inside the `server` directory.
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+### Start Backend Server
+
+```bash
+npm start
+```
+
+---
+
+## Frontend Setup
+
+### Navigate to Client Folder
 
 ```bash
 cd client
+```
+
+### Install Dependencies
+
+```bash
 npm install
-npm run dev
 ```
 
-The app will be available at `http://localhost:5173`
+### Start Frontend
 
-## API Reference
-
-| Method | Endpoint             | Access   | Description       |
-|--------|----------------------|----------|-------------------|
-| POST   | /api/auth/register   | Public   | Register new user |
-| POST   | /api/auth/login      | Public   | Login user        |
-| GET    | /api/auth/me         | Private  | Get current user  |
-
-### Example Requests
-
-**Register**
-```json
-POST /api/auth/register
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "secret123"
-}
+```bash
+npm start
 ```
 
-**Login**
-```json
-POST /api/auth/login
-{
-  "email": "john@example.com",
-  "password": "secret123"
-}
-```
+---
 
-**Get Current User**
-```
-GET /api/auth/me
-Authorization: Bearer <your_jwt_token>
-```
+## Usage
 
-## Phase Roadmap
+- Register/Login to access the dashboard
+- Create tasks and organize them into Kanban columns
+- Update task status dynamically
+- Collaborate with multiple users
+- Manage task workflows efficiently
 
-- ✅ **Phase 1** — Backend + Frontend Auth (current)
-- ⬜ **Phase 2** — Task CRUD (create, read, update, delete)
-- ⬜ **Phase 3** — Task filters, priority, due dates
-- ⬜ **Phase 4** — Team collaboration + real-time updates
+---
+
+## Future Enhancements
+
+- Drag and Drop Support
+- Real-Time Notifications
+- Team Collaboration Chat
+- File Attachments
+- Dark Mode
+- Calendar Integration
+
+---
+
+## Screenshots
+
+_Add screenshots of your application here._
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/auth/register | Register User |
+| POST | /api/auth/login | Login User |
+| GET | /api/tasks | Fetch Tasks |
+| POST | /api/tasks | Create Task |
+| PUT | /api/tasks/:id | Update Task |
+| DELETE | /api/tasks/:id | Delete Task |
+
+---
+
+## Author
+
+### Shiva Bhoomani
+
+- GitHub: https://github.com/shivabhoom
+- LinkedIn: https://in.linkedin.com/in/shiva-bhoomani-5637062bb
+
+---
